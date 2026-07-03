@@ -53,7 +53,10 @@
     <script src="script.js"></script>
 </body>
 </html>
-/* Configurações Gerais */
+
+<style>
+
+/* Reset básico para remover margens padrões */
 * {
     margin: 0;
     padding: 0;
@@ -62,123 +65,79 @@
 }
 
 body {
-    background-color: #f0f2f5;
+    background-color: #f4f7f6;
     color: #333;
 }
 
-.main-header {
-    background-color: #ffffff;
-    padding: 20px;
+/* Cabeçalho */
+.cabecalho {
     text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-/* Flexbox no Container Principal */
-.feed-container {
-    display: flex;
-    flex-direction: column; /* Alinha os cards em coluna */
-    align-items: center;    /* Centraliza os cards horizontalmente */
-    padding: 30px 20px;
-    gap: 25px;              /* Espaçamento entre os cards */
-}
-
-/* Estilo dos Cards (Posts) */
-.post-card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    width: 100%;
-    max-width: 450px;
-    overflow: hidden; /* Garante que a imagem respeite as bordas arredondadas */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-}
-
-/* Controle das Imagens */
-.post-image {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* Espaçamentos do Conteúdo */
-.post-content {
-    padding: 20px;
-}
-
-.post-content h3 {
-    margin-bottom: 8px;
-}
-
-.post-content p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-/* Área de Interação (Botão + Contador) usando Flexbox */
-.interaction-area {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.like-btn {
-    background-color: #e4e6eb;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-}
-
-.like-btn:hover {
-    background-color: #d8dadf;
-}
-
-/* Classe dinâmica que o JS vai aplicar quando for curtido */
-.like-btn.liked {
-    background-color: #ff385c;
+    padding: 40px 20px;
+    background-color: #2c3e50;
     color: white;
 }
 
-.like-count {
-    font-size: 14px;
-    font-weight: 600;
-    color: #65676b;
+/* --- FLEXBOX E CLASSES --- */
+.conteudo-principal {
+    display: flex;
+    flex-wrap: wrap;         /* Permite que os cards quebrem de linha se não couberem */
+    justify-content: center; /* Centraliza os cards horizontalmente */
+    gap: 30px;               /* Espaçamento entre os cards */
+    padding: 40px 20px;      /* Espaçamento interno da seção */
 }
-// Seleciona todos os botões de curtir da página
-const botoesCurtir = document.querySelectorAll('.like-btn');
 
-// Loop para adicionar o evento de clique em múltiplos elementos
-botoesCurtir.forEach((botao) => {
-    
-    // Cada post começa com 0 curtidas e não curtido
-    let curtido = false;
-    let totalLikes = 0;
+/* Estilo do Card */
+.card-post {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 300px;
+    overflow: hidden; /* Garante que a imagem respeite as bordas arredondadas */
+    transition: transform 0.2s;
+}
 
-    // Encontra o contador de texto que está do lado deste botão específico
-    const contadorTexto = botao.nextElementSibling;
+.card-post:hover {
+    transform: translateY(-5px); /* Efeito visual ao passar o mouse */
+}
 
-    // Adiciona o evento de clique
-    botao.addEventListener('click', () => {
-        
-        // Lógica de curtidas (Toggle)
-        if (!curtido) {
-            totalLikes++;
-            botao.classList.add('liked'); // Muda a cor do botão (CSS)
-            curtido = true;
-        } else {
-            totalLikes--;
-            botao.classList.remove('liked'); // Volta à cor original
-            curtido = false;
-        }
+/* --- IMAGENS E ESPAÇAMENTOS --- */
+.post-imagem {
+    width: 100%;             /* A imagem ocupa toda a largura do card */
+    height: 200px;
+    object-fit: cover;       /* Corta a imagem proporcionalmente sem distorcer */
+}
 
-        // Atualiza o texto na tela de forma inteligente (singular/plural)
-        if (totalLikes === 1) {
-            contadorTexto.textContent = `${totalLikes} curtida`;
-        } else {
-            contadorTexto.textContent = `${totalLikes} curtidas`;
-        }
-    });
-});
+.post-corpo {
+    padding: 20px;           /* Espaçamento interno do texto */
+}
+
+.post-corpo h3 {
+    margin-bottom: 10px;     /* Espaço abaixo do título */
+}
+
+.post-corpo p {
+    margin-bottom: 20px;     /* Espaço abaixo do parágrafo */
+    font-size: 0.95rem;
+    color: #666;
+}
+
+/* Botão de Curtida */
+.btn-curtir {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-curtir:hover {
+    background-color: #c0392b;
+}
+
+/* Classe dinâmica que o JS vai adicionar */
+.btn-curtir.curtido {
+    background-color: #27ae60;
+}
