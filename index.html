@@ -53,3 +53,132 @@
     <script src="script.js"></script>
 </body>
 </html>
+/* Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+.main-header {
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Flexbox no Container Principal */
+.feed-container {
+    display: flex;
+    flex-direction: column; /* Alinha os cards em coluna */
+    align-items: center;    /* Centraliza os cards horizontalmente */
+    padding: 30px 20px;
+    gap: 25px;              /* Espaçamento entre os cards */
+}
+
+/* Estilo dos Cards (Posts) */
+.post-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    overflow: hidden; /* Garante que a imagem respeite as bordas arredondadas */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Controle das Imagens */
+.post-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Espaçamentos do Conteúdo */
+.post-content {
+    padding: 20px;
+}
+
+.post-content h3 {
+    margin-bottom: 8px;
+}
+
+.post-content p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Área de Interação (Botão + Contador) usando Flexbox */
+.interaction-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.like-btn {
+    background-color: #e4e6eb;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.like-btn:hover {
+    background-color: #d8dadf;
+}
+
+/* Classe dinâmica que o JS vai aplicar quando for curtido */
+.like-btn.liked {
+    background-color: #ff385c;
+    color: white;
+}
+
+.like-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: #65676b;
+}
+// Seleciona todos os botões de curtir da página
+const botoesCurtir = document.querySelectorAll('.like-btn');
+
+// Loop para adicionar o evento de clique em múltiplos elementos
+botoesCurtir.forEach((botao) => {
+    
+    // Cada post começa com 0 curtidas e não curtido
+    let curtido = false;
+    let totalLikes = 0;
+
+    // Encontra o contador de texto que está do lado deste botão específico
+    const contadorTexto = botao.nextElementSibling;
+
+    // Adiciona o evento de clique
+    botao.addEventListener('click', () => {
+        
+        // Lógica de curtidas (Toggle)
+        if (!curtido) {
+            totalLikes++;
+            botao.classList.add('liked'); // Muda a cor do botão (CSS)
+            curtido = true;
+        } else {
+            totalLikes--;
+            botao.classList.remove('liked'); // Volta à cor original
+            curtido = false;
+        }
+
+        // Atualiza o texto na tela de forma inteligente (singular/plural)
+        if (totalLikes === 1) {
+            contadorTexto.textContent = `${totalLikes} curtida`;
+        } else {
+            contadorTexto.textContent = `${totalLikes} curtidas`;
+        }
+    });
+});
